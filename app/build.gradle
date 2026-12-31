@@ -9,7 +9,7 @@ android {
 
 
     defaultConfig {
-        applicationId "org.vosk.demo"
+        applicationId "app.gloss.subtitles"
         minSdkVersion 24
         targetSdkVersion 36
         versionCode 1
@@ -56,6 +56,12 @@ android {
             path file('src/main/cpp/CMakeLists.txt')
             version '3.22.1'
         }
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("debug")) { variant ->
+        variant.applicationId.set("org.vosk.demo")
     }
 }
 

@@ -49,5 +49,5 @@ Open the same checkout in Android Studio or run the command for your platform.
 ```
 
 - Debug · `app/build/outputs/apk/debug/app-debug.apk`，含 NASA 英语样例，点「识别内置测试文件」即可体验。The NASA clip is included only in debug builds.
-- Release · 使用 `:app:assembleRelease` 构建未签名包。发布前使用自己的应用 ID、版本号和[发布密钥](https://developer.android.com/studio/publish/app-signing)。Use your own application ID and release signing key. Keep the key outside the repository.
+- Release · 使用 `:app:assembleRelease` 构建未签名包。正式版 `app.gloss.subtitles` 和调试版 `org.vosk.demo` 可以同时安装，数据各自独立。请在仓库外保管[发布密钥](https://developer.android.com/studio/publish/app-signing)。Release and debug builds use separate application IDs and store data independently. Keep your signing key outside the repository.
 - 发布 APK 时，一并提供实际使用的 FFmpeg 源码包、构建脚本、所选参数和任何补丁。核对[许可清单](THIRD_PARTY.md)和 [16 KB 兼容性](https://developer.android.com/guide/practices/page-sizes)。Distribute the matching FFmpeg source archive, script, selected profile and any patches alongside the APK.
