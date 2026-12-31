@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for Gloss: use a Material theme without an action bar. -->
+<resources>
+    <!-- 无头主题 -->
+    <style name="AppTheme.NoActionBar" parent="Theme.MaterialComponents.DayNight.NoActionBar" />
+</resources>

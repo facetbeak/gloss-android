@@ -1,0 +1,12 @@
+Debug sample: input.mp4
+NASA, Expedition 33, 2012. Commander Sunita Williams tours the International Space Station.
+Departing Space Station Commander Provides Tour of Orbital Laboratory
+https://commons.wikimedia.org/wiki/File:Departing_Space_Station_Commander_Provides_Tour_of_Orbital_Laboratory.webm
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+Public domain in the United States. Educational example only.
+NASA and the presenter do not endorse Gloss. Names, logos and likenesses
+are outside the project's Apache license.
+
+Excerpt from 00:00 to 00:50.5. Scaled to 640x360, H.264 video and mono AAC.
+ffmpeg -i tour.webm -t 50.5 -map 0:v:0 -map 0:a:0 -vf scale=640:360 -c:v libx264 -preset fast -crf 25 -threads 4 -pix_fmt yuv420p -c:a aac -ac 1 -ar 44100 -b:a 96k -map_metadata -1 -movflags +faststart input.mp4

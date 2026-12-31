@@ -1,0 +1,66 @@
+.gradle
+.idea
+/local.properties
+/build
+/app/build
+/models/build
+.DS_Store
+*.md5
+*.lst
+*.iml
+
+# Local configuration, credentials, and signing
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# Android and Gradle output
+.kotlin/
+.cxx/
+.externalNativeBuild/
+build/
+*.apk
+*.aab
+
+# Optional local test media
+/app/src/main/assets/input.mp4
+/local-media/
+/app/src/debug/assets/*
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.wav
+*.m4a
+*.mp3
+*.ass
+*.srt
+*.vtt
+!/app/src/debug/assets/input.mp4
+!/app/src/debug/assets/SOURCE.txt
+
+# Local credentials, signing material and tools
+*.pfx
+*.key
+*.pk8
+*.jks.*
+key.properties
+keystore.properties
+signing.properties
+secrets.properties
+*.local.properties
+google-services.json
+.codex/
+.agents/
+*.log
+
+# Rebuilt from FFmpeg source with scripts/build-ffmpeg.sh
+/app/src/main/cpp/include/
+/app/src/main/cpp/libs/
+
+# Legacy Russian model module. The app downloads it on demand.
+/models/

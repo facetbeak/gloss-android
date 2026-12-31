@@ -1,0 +1,28 @@
+// Modified for Gloss: updated Android build tools and repositories.
+
+buildscript {
+//    ext {
+//        kotlin_version = '2.2.0'
+//    }
+    repositories {
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.13.0'
+//        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        jcenter()
+        maven { url 'https://jitpack.io' }
+//        maven { url 'https://maven.aliyun.com/repository/public' }
+        // ② 阿里云云产品 SDK 专用仓库（部分 SDK 只在这）
+//        maven { url 'https://maven.aliyun.com/repository/aliyun-sdk' }
+    }
+}

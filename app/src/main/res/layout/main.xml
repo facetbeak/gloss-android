@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for Gloss: separate recognition and translation panes. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/app_name" android:textAppearance="?attr/textAppearanceHeadline4"
+            android:layout_marginBottom="12dp" />
+        <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:indeterminateOnly="false" android:indeterminate="true" />
+        <TextView android:id="@+id/result_text" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginVertical="8dp"
+            android:minLines="3" android:ellipsize="end"
+            android:accessibilityLiveRegion="polite" android:textAppearance="?attr/textAppearanceBody1" />
+        <Button android:id="@+id/stop" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/stop_save" />
+        <LinearLayout android:id="@+id/subtitle_panes" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/recognition_pane" android:textAppearance="?attr/textAppearanceSubtitle1" />
+            <TextView android:id="@+id/recognition_count" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:lines="1" android:ellipsize="end"
+                android:textAppearance="?attr/textAppearanceCaption" />
+            <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+                android:layout_height="80dp" android:overScrollMode="ifContentScrolls"
+                android:fillViewport="true">
+                <TextView android:id="@+id/recognition_text" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:padding="8dp"
+                    android:textAppearance="?attr/textAppearanceBody1" />
+            </androidx.core.widget.NestedScrollView>
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:layout_marginVertical="8dp" android:background="?android:attr/listDivider" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:id="@+id/provider" android:lines="1" android:ellipsize="end"
+                android:text="@string/translation_pane" android:textAppearance="?attr/textAppearanceSubtitle1" />
+            <TextView android:id="@+id/translation_count" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:lines="1" android:ellipsize="end"
+                android:textAppearance="?attr/textAppearanceCaption" />
+            <TextView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:lines="1" android:ellipsize="end"
+                android:text="@string/translating_label" android:textAppearance="?attr/textAppearanceCaption" />
+            <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+                android:layout_height="52dp" android:overScrollMode="ifContentScrolls"
+                android:fillViewport="true">
+                <TextView android:id="@+id/translating_text" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:padding="8dp"
+                    android:textAppearance="?attr/textAppearanceBody1" />
+            </androidx.core.widget.NestedScrollView>
+            <TextView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:lines="1" android:ellipsize="end"
+                android:text="@string/latest_translation_label" android:textAppearance="?attr/textAppearanceCaption" />
+            <androidx.core.widget.NestedScrollView android:layout_width="match_parent"
+                android:layout_height="88dp" android:overScrollMode="ifContentScrolls"
+                android:fillViewport="true">
+                <TextView android:id="@+id/latest_translation" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:padding="8dp"
+                    android:textAppearance="?attr/textAppearanceBody1" />
+            </androidx.core.widget.NestedScrollView>
+        </LinearLayout>
+        <Button android:id="@+id/retry" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:visibility="gone" />
+        <Button android:id="@+id/save" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/save_as" />
+        <LinearLayout android:id="@+id/actions" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical">
+            <Button android:id="@+id/models" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/models"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+            <Button android:id="@+id/settings" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/translation_settings"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+            <Button android:id="@+id/media" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:text="@string/choose_media" />
+            <Button android:id="@+id/demo" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/demo"
+                style="@style/Widget.MaterialComponents.Button.TextButton" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

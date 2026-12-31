@@ -1,0 +1,77 @@
+// Modified for Gloss: native media support, downloadable models and license assets.
+apply plugin: 'com.android.application'
+//apply plugin: 'org.jetbrains.kotlin.android'
+
+
+android {
+    namespace "org.vosk.demo"
+    compileSdkVersion 36
+
+
+    defaultConfig {
+        applicationId "org.vosk.demo"
+        minSdkVersion 24
+        targetSdkVersion 36
+        versionCode 1
+        versionName "1.1"
+        ndkVersion = "28.2.13676358"
+        ndk.abiFilters += "arm64-v8a"
+//        ndk {
+//            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86_64', 'x86'
+//        }
+
+        externalNativeBuild {
+            cmake {
+                cppFlags ''
+                arguments += "-DANDROID_ARM_NEON=ON"
+                cppFlags += "-std=c++17"
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            ndk {
+                abiFilters 'arm64-v8a'
+            }
+        }
+        release {
+            ndk.abiFilters 'arm64-v8a'
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/attributions'))
+    packagingOptions { pickFirst '**/libc++_shared.so'
+        exclude 'META-INF/DEPENDENCIES'
+    }
+//    kotlinOptions {
+//        jvmTarget = '1.8'
+//    }
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+}
+
+def collectLicenses = tasks.register('collectLicenses', Sync) {
+    from(rootProject.projectDir) {
+        include 'COPYING', 'THIRD_PARTY.md', 'NOTICE', 'licenses/*.txt'
+    }
+    into(layout.buildDirectory.dir('generated/attributions'))
+}
+tasks.named('preBuild').configure { dependsOn collectLicenses }
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.3.1'
+    implementation 'net.java.dev.jna:jna:5.18.1@aar'
+    implementation 'com.alphacephei:vosk-android:0.3.75@aar'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'androidx.activity:activity:1.8.2'
+}

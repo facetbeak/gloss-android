@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for Gloss: Chinese interface and subtitle workflow. -->
+<resources>
+
+    <string name="app_name">Gloss</string>
+    <string name="models">管理语言模型</string>
+    <string name="current_language">识别语言 · %1$s / 管理模型</string>
+    <string name="translation_settings">翻译设置</string>
+    <string name="choose_media">选择音频或视频生成字幕</string>
+    <string name="demo">识别内置测试文件</string>
+    <string name="stop_save">停止并保存已有字幕</string>
+    <string name="retry_count">补译上次任务缺失的 %1$d 句</string>
+    <string name="save_as">选择保存位置</string>
+    <string name="recognition_pane">语音识别</string>
+    <string name="translation_pane">字幕翻译</string>
+    <string name="recognition_count">已识别 %1$d 句</string>
+    <string name="recognition_percent">%1$d%% · 已识别 %2$d 句</string>
+    <string name="translation_count">待译 %1$d 句 · 缺译 %2$d 句</string>
+    <string name="translating_label">正在翻译</string>
+    <string name="latest_translation_label">最近译文</string>
+    <string name="no_recognized_subtitles">暂无识别字幕</string>
+    <string name="no_active_translation">当前没有送译句子</string>
+    <string name="no_completed_translation">暂无译文</string>
+
+</resources>

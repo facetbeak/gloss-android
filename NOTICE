@@ -1,0 +1,16 @@
+Gloss
+
+Based on Vosk Android Demo, Copyright 2019 Alpha Cephei Inc.
+https://github.com/alphacep/vosk-android-demo
+Gloss adds file import, model management, bilingual subtitles and translation.
+Vosk and the English and Russian speech recognition models are provided by
+Alpha Cephei under the Apache License 2.0. See COPYING.
+
+This application uses shared libraries from FFmpeg 7.1, copyright the FFmpeg
+developers, under the GNU Lesser General Public License 2.1 or later.
+Source: https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz
+Build instructions: BUILD.md and scripts/build-ffmpeg.sh in the Gloss source.
+See licenses/LGPL-2.1.txt. Users may modify or replace these libraries and
+reverse engineer the application for debugging such modifications.
+
+JNA includes libffi. See licenses/libffi.txt and THIRD_PARTY.md.
